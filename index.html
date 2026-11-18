@@ -123,7 +123,7 @@
         .section-header h2 { font-size: var(--text-4xl); font-weight: 600; margin-bottom: var(--s-3); }
         .section-header p { font-size: var(--text-lg); color: var(--text-light); }
 
-        /* --- NEW: USE CASES (Redesigned Tabs) --- */
+        /* --- USE CASES (Redesigned Tabs) --- */
         .use-case-section { background: var(--bg-white); padding: var(--s-9) var(--s-5); }
         
         .use-case-tabs { 
@@ -134,7 +134,7 @@
             padding: var(--s-2) var(--s-5); 
             background: var(--bg-light); 
             border: 1px solid #eaeaea; 
-            border-radius: 50px; /* Pill shape */
+            border-radius: 50px; 
             font-family: var(--font-main); 
             font-size: var(--text-sm); 
             font-weight: 500; 
@@ -143,6 +143,11 @@
             transition: all 0.3s var(--ease-base); 
         }
         
+        .tab-btn:hover {
+            color: var(--dark-navy);
+            background: rgba(0,0,0,0.05);
+        }
+
         .tab-btn.active { 
             background: var(--dark-navy); 
             color: var(--bg-white); 
@@ -270,11 +275,62 @@
         .testimonial-author { font-size: var(--text-sm); font-weight: 600; color: var(--text-dark); }
         .testimonial-author span { color: var(--text-light); font-weight: 400; display: block; }
 
-        /* FAQ */
-        .faq-item { border-bottom: 1px solid #eaeaea; padding: var(--s-4) 0; cursor: pointer; }
-        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: var(--text-lg); }
-        .faq-answer { margin-top: var(--s-3); color: var(--text-light); display: none; font-size: var(--text-base); }
-        .faq-item.active .faq-answer { display: block; }
+        /* --- REDESIGNED FAQ (Hover to open) --- */
+        .faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s-3); }
+        
+        .faq-item { 
+            background: var(--bg-white); 
+            border: 1px solid #eaeaea; 
+            border-radius: 8px; 
+            padding: var(--s-4) var(--s-5); 
+            cursor: pointer; 
+            transition: all 0.3s var(--ease-base);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent-orange);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+
+        .faq-question { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-weight: 600; 
+            font-size: var(--text-lg); 
+            color: var(--dark-navy);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s var(--ease-base);
+            color: var(--accent-orange);
+        }
+
+        /* Smooth slide down effect for answer */
+        .faq-answer { 
+            max-height: 0;
+            overflow: hidden;
+            color: var(--text-light); 
+            font-size: var(--text-base); 
+            transition: max-height 0.4s var(--ease-base), margin-top 0.4s var(--ease-base);
+        }
+
+        /* Open state (Triggered by JS Hover/Click) */
+        .faq-item.active { 
+            border-color: var(--accent-orange);
+            background: var(--bg-white);
+        }
+
+        .faq-item.active .faq-answer { 
+            max-height: 200px; /* Large enough to fit text */
+            margin-top: var(--s-3);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
 
         /* FINAL CTA */
         .final-cta { background: var(--dark-navy); text-align: center; padding: var(--s-11) var(--s-5); }
@@ -618,20 +674,26 @@
         </div>
     </section>
 
-    <!-- FAQ (Light) -->
+    <!-- --- REDESIGNED FAQ (Hover to open) --- -->
     <section class="section section-light">
         <div class="section-header">
             <h2>Frequently Asked Questions</h2>
         </div>
-        <div style="max-width: 800px; margin: 0 auto;">
+        
+        <div class="faq-container">
+            <!-- FAQ Item 1 -->
             <div class="faq-item">
                 <div class="faq-question">Is your pricing competitive? <i class="ph ph-caret-down"></i></div>
                 <div class="faq-answer">We offer the most competitive rates in the market without compromising on quality. We provide a detailed quote upfront so there are no hidden costs.</div>
             </div>
+            
+            <!-- FAQ Item 2 -->
             <div class="faq-item">
                 <div class="faq-question">How do I know your team is qualified? <i class="ph ph-caret-down"></i></div>
                 <div class="faq-answer">We are ISO certified, hold a Class A Maharashtra Fire Service License, and have over 25 years of experience with 500+ completed projects.</div>
             </div>
+            
+            <!-- FAQ Item 3 -->
             <div class="faq-item">
                 <div class="faq-question">Do you offer emergency services? <i class="ph ph-caret-down"></i></div>
                 <div class="faq-answer">Yes, we offer 24/7 emergency support and AMC plans to keep your facility running smoothly.</div>
@@ -797,12 +859,26 @@
             });
         });
 
-        // FAQ Accordion
-        document.querySelectorAll('.faq-item').forEach(item => {
+        // --- REDESIGNED FAQ LOGIC (Hover on Desktop, Click on Mobile) ---
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            // Open on Hover (Desktop)
+            item.addEventListener('mouseenter', () => {
+                // Only apply hover logic if it's not a touch device
+                if (window.matchMedia("(hover: hover)").matches) {
+                    faqItems.forEach(i => i.classList.remove('active')); // Close others
+                    item.classList.add('active');
+                }
+            });
+
+            // Toggle on Click (Works for both, but essential for mobile)
             item.addEventListener('click', () => {
-                item.classList.toggle('active');
-                const icon = item.querySelector('.faq-question i');
-                icon.className = item.classList.contains('active') ? 'ph ph-caret-up' : 'ph ph-caret-down';
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active')); // Close others
+                if (!isActive) {
+                    item.classList.add('active'); // Open clicked
+                }
             });
         });
 
