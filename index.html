@@ -3,361 +3,647 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bluesky AC Services | HVAC & Industrial Cooling Solutions</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Bluesky AC Services | Expert HVAC for Factories & Commercial Buildings</title>
+    <meta name="description" content="Expert HVAC solutions for factory and commercial building managers. Get a detailed quote within 24 hours. 25+ years of experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        /* --- NEW GALLERY SECTION STYLES --- */
-        .gallery-section {
-            padding: 80px 20px; 
-            background-color: var(--white);
-            text-align: center;
+        /* --- DESIGN SYSTEM --- */
+        :root {
+            --font-main: 'Geist', sans-serif;
+            --text-dark: #000000;
+            --text-light: #666666;
+            --bg-white: #ffffff;
+            --bg-light: #f4f7f9;
+            --accent-orange: #ff6b00;
+            --dark-navy: #0a192f;
+            --darker-navy: #060f1e;
+            --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
+            --text-xl: 20px; --text-2xl: 24px; --text-3xl: 30px; --text-4xl: 36px;
+            --text-5xl: 48px; --text-6xl: 60px;
+            --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+            --s-6: 32px; --s-7: 40px; --s-8: 48px; --s-9: 64px; --s-10: 80px; --s-11: 96px;
+            --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background: var(--bg-white); color: var(--text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+        /* TYPOGRAPHY */
+        .heading-1 { font-size: var(--text-6xl); line-height: 1.1; font-weight: 600; letter-spacing: -1.5px; }
+        .heading-2 { font-size: var(--text-5xl); line-height: 1.1; font-weight: 600; letter-spacing: -1px; }
+        .heading-3 { font-size: var(--text-4xl); line-height: 1.2; font-weight: 600; }
+
+        /* NAVIGATION */
+        header { position: fixed; top: 0; left: 0; width: 100%; padding: var(--s-4) var(--s-5); display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eaeaea; }
+        .logo { font-size: var(--text-3xl); font-weight: 700; text-decoration: none; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--accent-orange); }
+        .nav-links { display: flex; gap: var(--s-5); list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: var(--text-sm); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-orange); }
+        .btn-primary { background: var(--accent-orange); color: var(--bg-white); padding: var(--s-2) var(--s-4); border-radius: 4px; text-decoration: none; font-weight: 600; font-size: var(--text-sm); border: none; cursor: pointer; transition: transform 0.3s var(--ease-base); }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; background: none; border: none; color: var(--text-dark); }
+
+        /* HERO SECTION */
+        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; padding: var(--s-11) var(--s-5) var(--s-9); background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; text-align: center; position: relative; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95)); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; }
         
-        .gallery-container {
+        .hero h1 { font-size: var(--text-6xl); font-weight: 600; line-height: 1.1; letter-spacing: -2px; margin-bottom: var(--s-4); background: linear-gradient(to right, #fff, #faf9f9); background-clip: text; -webkit-text-fill-color: transparent; max-width: 680px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: var(--text-lg); color: #fff; line-height: 1.6; margin-bottom: var(--s-7); max-width: 680px; margin-left: auto; margin-right: auto; }
+        .hero-btns { display: flex; gap: var(--s-3); justify-content: center; margin-bottom: var(--s-8); }
+        .hero-btns .btn-primary { padding: var(--s-3) var(--s-6); font-size: var(--text-base); background: var(--accent-orange); }
+        .hero-btns .btn-secondary { background: #fff; color: var(--text-dark); border: 1px solid #ccc; padding: var(--s-3) var(--s-6); font-size: var(--text-base); text-decoration: none; border-radius: 4px; font-weight: 600; transition: all 0.3s var(--ease-base); }
+        .hero-btns .btn-secondary:hover { background: var(--bg-light); }
+        
+        /* --- DYNAMIC PROOF STRIP --- */
+        .proof-strip { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: var(--s-4);
+            padding: var(--s-5) var(--s-4); 
             max-width: 1100px; 
-            margin: 0 auto;
-            position: relative;
-            border-radius: 15px;
+            margin: -40px auto 0; 
+            position: relative; 
+            z-index: 10; 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            height: 450px; 
         }
 
-        .gallery-track {
-            display: flex;
-            height: 100%;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
-        }
-
-        .gallery-slide {
-            min-width: 100%;
-            height: 100%;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .gallery-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-slide:hover img {
-            transform: scale(1.03); 
-        }
-
-        /* Dark overlay on images so text pops */
-        .gallery-slide::after {
+        .proof-strip::before {
             content: '';
             position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 60%;
-            background: linear-gradient(transparent, rgba(10, 25, 47, 0.95));
-            pointer-events: none;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-orange), #ff9a00, var(--accent-orange));
         }
 
-        .gallery-caption {
-            position: absolute;
-            bottom: 30px;
-            left: 40px;
-            color: var(--white);
-            z-index: 2;
-            text-align: left;
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.4s ease 0.2s;
-            pointer-events: none;
+        .proof-item { 
+            text-align: center; 
+            padding: var(--s-4) var(--s-2); 
+            border-right: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.4s var(--ease-base), background 0.3s;
+            border-radius: 8px;
         }
 
-        .gallery-slide.active .gallery-caption {
-            transform: translateY(0);
-            opacity: 1;
+        .proof-item:last-child { border-right: none; }
+
+        .proof-item:hover { transform: translateY(-5px); background: rgba(255, 107, 0, 0.03); }
+
+        .proof-icon {
+            font-size: 28px;
+            color: var(--dark-navy);
+            margin-bottom: var(--s-2);
+            transition: color 0.3s;
         }
 
-        .gallery-caption h3 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
-        .gallery-caption p { font-size: 1rem; color: #e2e8f0; }
+        .proof-item:hover .proof-icon { color: var(--accent-orange); }
 
-        /* Dots Navigation */
-        .gallery-dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 12px;
-            z-index: 3;
+        .proof-item h3 { font-size: var(--text-3xl); font-weight: 700; color: var(--dark-navy); line-height: 1; margin-bottom: var(--s-1); }
+        .proof-item p { font-size: var(--text-xs); font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* TAGLINE REVEAL SECTION */
+        .tagline-section { padding: var(--s-11) var(--s-5); background: var(--bg-light); text-align: center; }
+        .tagline-text { font-size: var(--text-4xl); font-weight: 600; line-height: 1.3; letter-spacing: -1px; max-width: 800px; margin: 0 auto; color: var(--dark-navy); }
+        .tagline-text .word { display: inline-block; opacity: 0.3; transform: translateY(10px); transition: opacity 0.8s var(--ease-base), transform 0.8s var(--ease-base); margin-right: 6px; }
+        .tagline-text .word.active { opacity: 1; transform: translateY(0); }
+
+        /* GENERAL SECTIONS */
+        .section { padding: var(--s-9) var(--s-5); max-width: 1200px; margin: 0 auto; }
+        .section-white { background: var(--bg-white); }
+        .section-light { background: var(--bg-light); }
+        .section-dark { background: var(--dark-navy); color: var(--bg-white); }
+        
+        .section-header { text-align: center; margin-bottom: var(--s-7); }
+        .section-header h2 { font-size: var(--text-4xl); font-weight: 600; margin-bottom: var(--s-3); }
+        .section-header p { font-size: var(--text-lg); color: var(--text-light); }
+
+        /* --- NEW: USE CASES (Redesigned Tabs) --- */
+        .use-case-section { background: var(--bg-white); padding: var(--s-9) var(--s-5); }
+        
+        .use-case-tabs { 
+            display: flex; justify-content: center; gap: var(--s-2); margin-bottom: var(--s-7); flex-wrap: wrap; 
         }
+        
+        .tab-btn { 
+            padding: var(--s-2) var(--s-5); 
+            background: var(--bg-light); 
+            border: 1px solid #eaeaea; 
+            border-radius: 50px; /* Pill shape */
+            font-family: var(--font-main); 
+            font-size: var(--text-sm); 
+            font-weight: 500; 
+            color: var(--text-light); 
+            cursor: pointer; 
+            transition: all 0.3s var(--ease-base); 
+        }
+        
+        .tab-btn.active { 
+            background: var(--dark-navy); 
+            color: var(--bg-white); 
+            border-color: var(--dark-navy);
+            box-shadow: 0 5px 15px rgba(10, 25, 47, 0.2);
+        }
+        
+        .use-case-content-wrapper { 
+            position: relative; 
+            min-height: 450px; 
+            background: var(--bg-light);
+            border-radius: 16px;
+            border: 1px solid #eaeaea;
+            padding: var(--s-7);
+            overflow: hidden;
+        }
+        
+        .use-case-pane { 
+            display: none; 
+            opacity: 0; 
+            transition: opacity 0.5s var(--ease-base); 
+            height: 100%;
+        }
+        
+        .use-case-pane.active { 
+            display: grid; 
+            opacity: 1; 
+            grid-template-columns: 1fr; 
+            gap: var(--s-6); 
+            align-items: center; 
+        }
+        
+        @media (min-width: 768px) { 
+            .use-case-pane.active { grid-template-columns: 1fr 1fr; } 
+        }
+        
+        .use-case-text h3 { font-size: var(--text-3xl); font-weight: 600; margin-bottom: var(--s-4); color: var(--dark-navy); }
+        .use-case-text ul { list-style: none; }
+        .use-case-text li { font-size: var(--text-base); color: var(--text-light); margin-bottom: var(--s-3); display: flex; gap: var(--s-2); align-items: flex-start; }
+        .use-case-text li::before { content: "•"; color: var(--accent-orange); font-size: var(--text-xl); line-height: 1; }
+        
+        .use-case-image { 
+            background: var(--bg-white); 
+            border-radius: 12px; 
+            height: 350px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .use-case-image img { width: 100%; height: 100%; object-fit: cover; }
 
-        .g-dot {
-            width: 10px;
-            height: 10px;
-            background: rgba(255,255,255,0.4);
-            border-radius: 50%;
+        /* --- INDUSTRIES --- */
+        .industry-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
+        @media (min-width: 768px) { .industry-grid { grid-template-columns: repeat(3, 1fr); } }
+        
+        .industry-card { 
+            position: relative; border-radius: 12px; overflow: hidden; height: 350px; 
+            display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s-5);
+            opacity: 0; transform: translateY(30px); transition: opacity 0.6s var(--ease-base), transform 0.6s var(--ease-base);
             cursor: pointer;
-            transition: 0.3s;
         }
+        .industry-card.active { opacity: 1; transform: translateY(0); }
 
-        .g-dot.active {
-            background: var(--accent-orange);
-            transform: scale(1.4);
-            box-shadow: 0 0 10px var(--accent-orange);
-        }
+        .industry-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.6s var(--ease-base); }
+        .industry-card:hover img { transform: scale(1.05); }
+        
+        .industry-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(transparent, rgba(0,0,0,0.9)); z-index: 2; transition: opacity 0.3s; }
+        
+        .industry-info { position: relative; z-index: 3; color: white; transition: transform 0.3s; }
+        .industry-info h3 { font-size: var(--text-xl); font-weight: 600; margin-bottom: var(--s-1); }
+        .industry-info p { font-size: var(--text-sm); color: #cbd5e1; }
 
-        /* --- LIGHTBOX MODAL STYLES --- */
-        .gallery-lightbox {
-            display: none;
-            position: fixed;
-            z-index: 10000;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(6, 15, 30, 0.95);
-            backdrop-filter: blur(10px);
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .industry-hover-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background:rgba(10, 25, 47, 0.85); z-index: 4; padding: var(--s-5);
+            display: flex; flex-direction: column; justify-content: center;
+            opacity: 0; transition: opacity 0.4s var(--ease-base);
         }
-        .gallery-lightbox.show {
-            display: flex;
-            opacity: 1;
-        }
-        .gallery-lightbox img {
-            max-width: 90%;
-            max-height: 85vh;
-            border-radius: 10px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            transform: scale(0.9);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 4px solid var(--white);
-            object-fit: contain;
-        }
-        .gallery-lightbox.show img {
-            transform: scale(1);
-        }
-        .close-lightbox {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            color: white;
-            font-size: 40px;
-            cursor: pointer;
-            transition: 0.3s;
-            line-height: 1;
-            z-index: 10001;
-            text-shadow: 0 0 10px rgba(0,0,0,0.8);
-        }
-        .close-lightbox:hover {
-            color: var(--accent-orange);
-            transform: rotate(90deg);
-        }
+        .industry-card:hover .industry-hover-overlay { opacity: 1; }
+        .industry-card:hover .industry-info { transform: translateY(20px); opacity: 0; }
+        
+        .industry-hover-overlay h3 { font-size: var(--text-3xl); font-weight: 700; color: white; margin-bottom: var(--s-2); }
+        .industry-hover-overlay p { font-size: var(--text-base); color: var(--accent-orange); font-weight: 600; }
 
-        /* --- MOBILE RESPONSIVE FIXES FOR GALLERY --- */
+        /* --- ABOUT --- */
+        .about-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-5); }
+        @media (min-width: 768px) { .about-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .about-card {
+            background: var(--bg-light); border: 1px solid #eaeaea; border-radius: 12px; padding: var(--s-6);
+            opacity: 0; transform: translateY(30px); transition: opacity 0.6s var(--ease-base), transform 0.6s var(--ease-base);
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .about-card.active { opacity: 1; transform: translateY(0); }
+        .about-icon { width: 60px; height: 60px; background: rgba(255, 107, 0, 0.1); color: var(--accent-orange); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; margin-bottom: var(--s-4); }
+        .about-card h3 { font-size: var(--text-xl); font-weight: 600; margin-bottom: var(--s-2); color: var(--text-dark); }
+        .about-card p { font-size: var(--text-base); color: var(--text-light); line-height: 1.6; }
+
+        .certificate-wrapper { margin-top: var(--s-7); display: flex; justify-content: center; }
+        .certificate-img { max-width: 300px; width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 4px solid white; cursor: pointer; transition: transform 0.3s; }
+        .certificate-img:hover { transform: scale(1.05); }
+
+        /* GALLERY */
+        .gallery-container { max-width: 1000px; margin: 0 auto; position: relative; border-radius: 12px; overflow: hidden; height: 450px; }
+        .gallery-track { display: flex; height: 100%; transition: transform 0.5s var(--ease-base); }
+        .gallery-slide { min-width: 100%; height: 100%; position: relative; }
+        .gallery-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-caption { position: absolute; bottom: 30px; left: 30px; color: white; z-index: 2; }
+        .gallery-caption h3 { font-size: var(--text-2xl); font-weight: 600; }
+
+        /* CLIENTS MARQUEE */
+        .marquee-container { display: flex; overflow: hidden; user-select: none; gap: 40px; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+        .marquee-content { flex-shrink: 0; display: flex; align-items: center; justify-content: space-around; gap: 40px; min-width: 100%; animation: scroll 30s linear infinite; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 40px)); } }
+        .logo-img { height: 60px; max-width: 150px; object-fit: contain; transition: transform 0.3s; }
+        .logo-img:hover { transform: scale(1.1); }
+
+        /* TESTIMONIALS */
+        .testimonial-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-5); }
+        @media (min-width: 768px) { .testimonial-grid { grid-template-columns: repeat(3, 1fr); } }
+        .testimonial-card { background: var(--bg-light); border: 1px solid #eaeaea; border-radius: 8px; padding: var(--s-6); }
+        .testimonial-card p { font-size: var(--text-lg); color: var(--text-dark); margin-bottom: var(--s-4); }
+        .testimonial-author { font-size: var(--text-sm); font-weight: 600; color: var(--text-dark); }
+        .testimonial-author span { color: var(--text-light); font-weight: 400; display: block; }
+
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid #eaeaea; padding: var(--s-4) 0; cursor: pointer; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: var(--text-lg); }
+        .faq-answer { margin-top: var(--s-3); color: var(--text-light); display: none; font-size: var(--text-base); }
+        .faq-item.active .faq-answer { display: block; }
+
+        /* FINAL CTA */
+        .final-cta { background: var(--dark-navy); text-align: center; padding: var(--s-11) var(--s-5); }
+        .final-cta h2 { font-size: var(--text-4xl); font-weight: 600; margin-bottom: var(--s-4); color: var(--bg-white); }
+        .final-cta p { font-size: var(--text-lg); color: #94a3b8; margin-bottom: var(--s-6); }
+        .btn-large { padding: var(--s-3) var(--s-6); font-size: var(--text-base); background: var(--accent-orange); color: white; text-decoration: none; border-radius: 4px; font-weight: 600; display: inline-block; }
+
+        /* FOOTER */
+        footer { background: var(--darker-navy); color: #94a3b8; padding: var(--s-9) var(--s-5) var(--s-4); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: var(--s-7); max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { color: var(--bg-white); font-size: var(--text-lg); margin-bottom: var(--s-4); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: var(--s-2); font-size: var(--text-sm); }
+        .footer-col a { color: #94a3b8; text-decoration: none; font-size: var(--text-sm); transition: color 0.3s; }
+        .footer-col a:hover { color: var(--bg-white); }
+        .footer-bottom { text-align: center; margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid #1e293b; font-size: var(--text-xs); }
+
+        /* FLOATING CONTACT */
+        .floating-contact { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 999; }
+        .float-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.3s var(--ease-base); }
+        .float-btn:hover { transform: translateY(-3px); }
+        .phone-btn { background: var(--dark-navy); }
+        .whatsapp-btn { background: #25D366; }
+
+        /* CERT MODAL */
+        .cert-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; }
+        .cert-modal.show { display: flex; }
+        .cert-modal img { max-width: 90%; max-height: 90vh; border-radius: 8px; border: 4px solid white; }
+        .close-cert-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
+
+        /* --- MOBILE RESPONSIVE HEADER & FOOTER --- */
         @media (max-width: 768px) {
-            .gallery-section { padding: 50px 15px; }
-            .gallery-container { height: 300px; border-radius: 10px; }
-            .gallery-caption { left: 20px; bottom: 25px; right: 20px;}
-            .gallery-caption h3 { font-size: 1.3rem; margin-bottom: 4px;}
-            .gallery-caption p { font-size: 0.85rem; }
-            .g-dot { width: 8px; height: 8px; }
-            .gallery-lightbox img { max-width: 95%; max-height: 80vh; border-width: 2px; }
-            .close-lightbox { top: 15px; right: 20px; font-size: 35px; }
+            .menu-toggle { display: block; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: var(--s-5);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                border-top: 1px solid #eaeaea;
+                gap: var(--s-4);
+                align-items: flex-start;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { color: var(--text-dark); font-size: var(--text-base); width: 100%; padding: var(--s-2) 0; }
+            .nav-links .btn-primary { width: 100%; text-align: center; padding: var(--s-3); margin-top: var(--s-2); }
+
+            /* Mobile Footer Layout */
+            .footer-grid { 
+                grid-template-columns: 1fr; 
+                gap: var(--s-6); 
+                text-align: center; 
+            }
+
+            /* Other Mobile Fixes */
+            .hero h1 { font-size: var(--text-4xl); letter-spacing: -1px; }
+            .hero p { font-size: var(--text-base); }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .hero-btns .btn-primary, .hero-btns .btn-secondary { width: 100%; text-align: center; }
+            .tagline-text { font-size: var(--text-2xl); }
+            .section-header h2 { font-size: var(--text-3xl); }
+            .section-header p { font-size: var(--text-base); }
+            .proof-strip { 
+                grid-template-columns: repeat(2, 1fr); 
+                margin: -20px 15px 0; 
+                padding: var(--s-4);
+                gap: var(--s-2);
+            }
+            .proof-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.05); padding: var(--s-3); }
+            .proof-item:nth-child(1), .proof-item:nth-child(2) { border-bottom: 1px solid rgba(0,0,0,0.05); }
+            .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: none; }
+            .proof-item h3 { font-size: var(--text-2xl); }
+            .industry-card { height: 250px; }
+            .use-case-pane.active { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .use-case-content-wrapper { padding: var(--s-5); min-height: 500px;}
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo-container">
-                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5,35 Q40,10 70,35 T95,35" stroke-width="10" />
-                    <path d="M15,55 Q45,30 75,55 T95,55" stroke-width="10" />
-                    <path d="M5,75 Q40,50 70,75 T95,75" stroke-width="10" />
-                </svg>
-                <div class="logo-text">BLUESKY <span>AC SERVICES</span></div>
-            </a>
-            <div class="menu-toggle" id="mobile-menu">☰</div>
+    <!-- NAVIGATION -->
+    <header id="navbar">
+        <a href="index.html" class="logo">
+            <i class="ph ph-wind" style="font-size: 28px; color: var(--accent-orange);"></i>
+            BLUESKY <span>AC</span>
+        </a>
+        <button class="menu-toggle" id="mobile-menu"><i class="ph ph-list"></i></button>
+        <nav>
             <ul class="nav-links" id="nav-links-list">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <!-- Services Dropdown -->
-                <li class="dropdown">
-                    <a href="services.html">Services ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="services.html">VRF System</a></li>
-                        <li><a href="services.html">AHU & Ducting</a></li>
-                        <li><a href="services.html">Chiller Plants</a></li>
-                        <li><a href="services.html">Central AC</a></li>
-                        <li><a href="services.html">Maintenance & AMC</a></li>
-                    </ul>
-                </li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="clients.html">Clients</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="contact.html" class="btn-quote">Get Quote</a></li> 
+                <li><a href="contact.html" class="btn-primary">Request a Quote</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero-section">
+    <!-- HERO SECTION (Dark) -->
+    <section class="hero">
         <div class="hero-content">
-            <div class="hero-text-box reveal">
-                <h4>We are a Service Providing Company</h4>
-                <h1>Complete HVAC & Industrial Cooling Solutions</h1>
-                <p>Design • Installation • Maintenance • Service for Industrial & Commercial Cooling Systems Across India.</p>
-                <div class="hero-btns">
-                    <a href="services.html" class="btn-primary">Explore Services</a>
-                    <a href="contact.html" class="btn-secondary">Contact Us</a>
-                </div>
+            <h1>Trust. Convert. Retain.</h1>
+            <p>With Expert HVAC Solutions for Factories and Commercial Buildings. Get a detailed quote within 24 hours.</p>
+            <div class="hero-btns">
+                <a href="contact.html" class="btn-primary">Request a Quote</a>
+                <a href="contact.html" class="btn-secondary">Book a Service</a>
             </div>
         </div>
-    </section>
-
-    <!-- FLOATING STATS -->
-    <div class="wix-stats-wrapper">
-        <div class="stats-box reveal">
-            <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <h2>25+</h2>
+        
+        <div class="proof-strip">
+            <div class="proof-item">
+                <i class="ph ph-calendar-blank proof-icon"></i>
+                <h3>25+</h3>
                 <p>Years of Experience</p>
             </div>
-            <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                <h2>500+</h2>
+            <div class="proof-item">
+                <i class="ph ph-buildings proof-icon"></i>
+                <h3>500+</h3>
                 <p>Projects Completed</p>
             </div>
-            <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <h2>120+</h2>
+            <div class="proof-item">
+                <i class="ph ph-handshake proof-icon"></i>
+                <h3>120+</h3>
                 <p>Satisfied Clients</p>
             </div>
-            <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <h2>24/7</h2>
+            <div class="proof-item">
+                <i class="ph ph-headset proof-icon"></i>
+                <h3>24/7</h3>
                 <p>Service Support</p>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- SERVICES PREVIEW -->
-    <section class="section bg-light">
-        <div class="section-header reveal">
-            <h4>What We Do</h4>
-            <h2>Our Core Services</h2>
-        </div>
-        <div class="grid-container">
-            <div class="service-card reveal">
-                <div class="card-img">
-                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="VRF System">
-                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-                </div>
-                <div class="card-content">
-                    <h3>VRF System</h3>
-                    <p>Energy efficient VRF cooling solutions for offices & buildings.</p>
-                    <a href="services.html" class="service-btn">Read More →</a>
-                </div>
-            </div>
-            <div class="service-card reveal" style="transition-delay: 0.1s;">
-                <div class="card-img">
-                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AHU System">
-                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-                </div>
-                <div class="card-content">
-                    <h3>AHU System</h3>
-                    <p>Custom AHU installation and ducting for optimal airflow.</p>
-                    <a href="services.html" class="service-btn">Read More →</a>
-                </div>
-            </div>
-            <div class="service-card reveal" style="transition-delay: 0.2s;">
-                <div class="card-img">
-                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chiller Plants">
-                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-                </div>
-                <div class="card-content">
-                    <h3>Chiller Plants</h3>
-                    <p>Industrial chiller plants for manufacturing & facilities.</p>
-                    <a href="services.html" class="service-btn">Read More →</a>
-                </div>
-            </div>
+    <!-- TAGLINE REVEAL SECTION -->
+    <section class="tagline-section section-light">
+        <div class="tagline-text" id="tagline-reveal">
+            We deliver quality, reliability, and total customer satisfaction.
         </div>
     </section>
 
-    <!-- DARK CERTIFICATE SECTION -->
-    <section class="cert-section">
-        <div class="cert-container reveal">
-            <div class="cert-image-wrapper">
-                <img src="images/award_certificate.png" alt="Certificate" class="cert-image" id="certImg">
-            </div>
-            <div class="cert-text">
-                <h3>Certification & Rewards</h3>
-                <h2>Preferred Supplier & Excellence Award</h2>
-                <p>Recognized for outstanding excellence in Products & Service Performance, Process control, and our unwavering commitment to customer satisfaction.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- --- AUTO-WIPING GALLERY SECTION --- -->
-    <section class="gallery-section bg-light">
-        <div class="section-header reveal" style="margin-bottom: 30px;">
-            <h4>Our Work in Action</h4>
-            <h2>Project Gallery</h2>
+    <!-- --- REDESIGNED USE CASES SECTION --- -->
+    <section class="use-case-section">
+        <div class="section-header">
+            <h2>Deploy Solutions for Any Use Case</h2>
+            <p>Whether you are upgrading an existing system or building new, we have a solution.</p>
         </div>
         
-        <div class="gallery-container reveal">
-            <div class="gallery-track" id="galleryTrack">
-                
-                <!-- Slide 1 -->
-                <div class="gallery-slide active" onclick="openGalleryLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Industrial Setup">
-                    <div class="gallery-caption">
-                        <h3>Industrial HVAC Installation</h3>
-                        <p>Large-scale cooling solutions for manufacturing plants.</p>
-                    </div>
-                </div>
+        <div class="use-case-tabs">
+            <button class="tab-btn active" data-target="sales">In-App Sales</button>
+            <button class="tab-btn" data-target="adoption">Feature Adoption</button>
+            <button class="tab-btn" data-target="support">User Support</button>
+            <button class="tab-btn" data-target="maintenance">Maintenance Workflow</button>
+        </div>
 
-                <!-- Slide 2 -->
-                <div class="gallery-slide" onclick="openGalleryLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Chiller Plant">
-                    <div class="gallery-caption">
-                        <h3>1000 TR Chiller Plant</h3>
-                        <p>Precision cooling for heavy machinery and processes.</p>
-                    </div>
+        <div class="use-case-content-wrapper">
+            <div class="use-case-pane active" id="sales">
+                <div class="use-case-text">
+                    <h3>Turn Browsing into Booked Revenue</h3>
+                    <ul>
+                        <li>Recommend the right cooling capacity based on your facility size.</li>
+                        <li>Explain energy savings and ROI in plain language.</li>
+                        <li>Nudge high-intent users at the right moment, not with generic popups.</li>
+                        <li>Complete installations and upgrades on your behalf.</li>
+                    </ul>
                 </div>
-
-                <!-- Slide 3 -->
-                <div class="gallery-slide" onclick="openGalleryLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="VRF System">
-                    <div class="gallery-caption">
-                        <h3>Commercial VRF Systems</h3>
-                        <p>Energy-efficient climate control for corporate spaces.</p>
-                    </div>
+                <div class="use-case-image">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sales">
                 </div>
-                <!-- Slide 4 (Updated Image) -->
-                <div class="gallery-slide" onclick="openGalleryLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Technician Maintenance">
-                    <div class="gallery-caption">
-                        <h3>Expert Maintenance & AMC</h3>
-                        <p>Preventive care and rapid troubleshooting for all systems.</p>
-                    </div>
-                </div>
-
             </div>
-            
-            <!-- Navigation Dots -->
-            <div class="gallery-dots" id="galleryDots">
-                <div class="g-dot active" onclick="goToGallerySlide(0)"></div>
-                <div class="g-dot" onclick="goToGallerySlide(1)"></div>
-                <div class="g-dot" onclick="goToGallerySlide(2)"></div>
-                <div class="g-dot" onclick="goToGallerySlide(3)"></div>
+
+            <div class="use-case-pane" id="adoption">
+                <div class="use-case-text">
+                    <h3>Ensure Seamless Adoption</h3>
+                    <ul>
+                        <li>Train your staff on new control systems.</li>
+                        <li>Provide easy-to-follow maintenance schedules.</li>
+                        <li>Offer remote monitoring setup.</li>
+                    </ul>
+                </div>
+                <div class="use-case-image">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Adoption">
+                </div>
+            </div>
+
+            <div class="use-case-pane" id="support">
+                <div class="use-case-text">
+                    <h3>24/7 Support and Maintenance</h3>
+                    <ul>
+                        <li>Rapid response times for critical failures.</li>
+                        <li>Proactive diagnostics to prevent downtime.</li>
+                        <li>Guaranteed SLA compliance.</li>
+                    </ul>
+                </div>
+                <div class="use-case-image">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Support">
+                </div>
+            </div>
+
+            <div class="use-case-pane" id="maintenance">
+                <div class="use-case-text">
+                    <h3>Proactive Maintenance Workflow</h3>
+                    <ul>
+                        <li>Inspection: Regular system checks to identify wear and tear.</li>
+                        <li>Cleaning: Deep cleaning of coils, filters, and ducts for efficiency.</li>
+                        <li>Repair: Quick fixes for minor issues before they become major breakdowns.</li>
+                    </ul>
+                </div>
+                <div class="use-case-image">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maintenance">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SCROLLING LOGOS (Clients) -->
-    <section class="logos-section">
-        <h2>Trusted by Industry Leaders</h2>
+    <!-- INDUSTRIES SECTION (Light) -->
+    <section class="section section-light">
+        <div class="section-header">
+            <h2>Purpose-Built for Every Industry</h2>
+            <p>We understand the unique cooling needs of different sectors.</p>
+        </div>
+        
+        <div class="industry-grid">
+            <div class="industry-card reveal-industry">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Manufacturing">
+                <div class="industry-info">
+                    <h3>Manufacturing</h3>
+                    <p>Heavy-duty cooling for factories.</p>
+                </div>
+                <div class="industry-hover-overlay">
+                    <h3>+20% Efficiency</h3>
+                    <p>Energy savings on average.</p>
+                </div>
+            </div>
+            
+            <div class="industry-card reveal-industry" style="transition-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Commercial">
+                <div class="industry-info">
+                    <h3>Commercial Offices</h3>
+                    <p>Comfort and reliability.</p>
+                </div>
+                <div class="industry-hover-overlay">
+                    <h3>99% Uptime</h3>
+                    <p>Guaranteed system reliability.</p>
+                </div>
+            </div>
+            
+            <div class="industry-card reveal-industry" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pharma">
+                <div class="industry-info">
+                    <h3>Pharmaceuticals</h3>
+                    <p>Precision climate control.</p>
+                </div>
+                <div class="industry-hover-overlay">
+                    <h3>100% Compliance</h3>
+                    <p>Meets all safety standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (White) -->
+    <section class="section section-white">
+        <div class="section-header">
+            <h2>About Bluesky AC Services</h2>
+            <p>Delivering quality, reliability, and total satisfaction since 1999.</p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card reveal-about">
+                <div class="about-icon"><i class="ph ph-target"></i></div>
+                <h3>Our Vision</h3>
+                <p>To be the most trusted partner for industrial and commercial cooling solutions across India, known for our engineering excellence.</p>
+            </div>
+            <div class="about-card reveal-about" style="transition-delay: 0.1s;">
+                <div class="about-icon"><i class="ph ph-medal"></i></div>
+                <h3>Our Experience</h3>
+                <p>With over 25 years in the industry, we have successfully completed 500+ projects for top clients like Lupin, Emerson, and Nike.</p>
+            </div>
+            <div class="about-card reveal-about" style="transition-delay: 0.2s;">
+                <div class="about-icon"><i class="ph ph-shield-check"></i></div>
+                <h3>Our Safety</h3>
+                <p>We are ISO certified and hold a Class A Maharashtra Fire Service License, ensuring 100% safe and compliant installations.</p>
+            </div>
+        </div>
+
+        <div class="certificate-wrapper">
+            <img src="images/award_certificate.png" alt="Certificate of Appreciation" class="certificate-img" onclick="openCertModal()">
+        </div>
+    </section>
+
+    <!-- GALLERY (Light) -->
+    <section class="section section-light">
+        <div class="section-header">
+            <h2>Project Gallery</h2>
+            <p>Our work in action.</p>
+        </div>
+        
+        <div class="gallery-container">
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-slide active">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Industrial Setup">
+                    <div class="gallery-caption"><h3>Industrial HVAC Installation</h3></div>
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Chiller Plant">
+                    <div class="gallery-caption"><h3>1000 TR Chiller Plant</h3></div>
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="VRF System">
+                    <div class="gallery-caption"><h3>Commercial VRF Systems</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS (White) -->
+    <section class="section section-white">
+        <div class="section-header">
+            <h2>See What Our Customers Say</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"Bluesky completely transformed our factory's cooling system. Their team was professional, and the installation was seamless."</p>
+                <div class="testimonial-author">Rajesh Sharma <span>Plant Manager, Fabtech India</span></div>
+            </div>
+            <div class="testimonial-card">
+                <p>"We rely on Bluesky for all our AMC needs. Their 24/7 support and quick response times give us complete peace of mind."</p>
+                <div class="testimonial-author">Priya Desai <span>Facilities Head, Pavilion Data</span></div>
+            </div>
+            <div class="testimonial-card">
+                <p>"The expertise they brought to our VRF installation was outstanding. Clean work, on-time delivery, and excellent after-sales service."</p>
+                <div class="testimonial-author">Amit Patel <span>Director, Shri Bal Ganesh Developers</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Light) -->
+    <section class="section section-light">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question">Is your pricing competitive? <i class="ph ph-caret-down"></i></div>
+                <div class="faq-answer">We offer the most competitive rates in the market without compromising on quality. We provide a detailed quote upfront so there are no hidden costs.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How do I know your team is qualified? <i class="ph ph-caret-down"></i></div>
+                <div class="faq-answer">We are ISO certified, hold a Class A Maharashtra Fire Service License, and have over 25 years of experience with 500+ completed projects.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do you offer emergency services? <i class="ph ph-caret-down"></i></div>
+                <div class="faq-answer">Yes, we offer 24/7 emergency support and AMC plans to keep your facility running smoothly.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENTS MARQUEE (White) -->
+    <section class="section section-white">
+        <div class="section-header">
+            <h2>Trusted by Industry Leaders</h2>
+        </div>
         <div class="marquee-container">
             <div class="marquee-content">
                 <img src="images/lupin_logo.png" alt="Lupin" class="logo-img">
@@ -390,70 +676,58 @@
         </div>
     </section>
 
-    <!-- FOOTER WITH SOCIAL ICONS -->
+    <!-- FINAL CTA (Dark) -->
+    <section class="final-cta section-dark">
+        <h2>Ready to upgrade your cooling system?</h2>
+        <p>Get a detailed, no-obligation quote within 24 hours. Let our experts handle it.</p>
+        <a href="contact.html" class="btn-large">Request a Quote</a>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
                 <h4>BLUESKY AC SERVICES</h4>
-                <p style="color:#94a3b8; margin-bottom: 20px;">Your trusted partner for complete HVAC & industrial cooling solutions.</p>
-                
-                <!-- Social Media Icons -->
-                <div class="social-icons">
-                    <a href="#" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                    <a href="#" aria-label="WhatsApp">
-                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                    </a>
-                    <a href="#" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
+                <p style="font-size: var(--text-sm); margin-bottom: var(--s-4);">Your trusted partner for complete HVAC & industrial cooling solutions.</p>
+                <div class="social-icons" style="display: flex; gap: var(--s-3);">
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
                 </div>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
                     <li><a href="services.html">Services</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Services</h4>
+                <h4>Contact</h4>
                 <ul>
-                    <li><a href="services.html">VRF System</a></li>
-                    <li><a href="services.html">AHU & Ducting</a></li>
-                    <li><a href="services.html">Chiller Plants</a></li>
-                    <li><a href="services.html">Central AC</a></li>
-                    <li><a href="services.html">Maintenance & AMC</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <ul>
-                    <li>📍 Office No 11, Ram Radha Appartment, Dange Chowk, Chinchwad, Pune-411035</li>
-                    <li>📞 +91 7947120803</li>
-                    <li>✉️ info@blueskyacservices.com</li>
+                    <li style="margin-bottom: var(--s-2);">📍 Office No 11, Ram Radha Appartment, Dange Chowk, Pune-411035</li>
+                    <li style="margin-bottom: var(--s-2);">📞 +91 7947120803</li>
+                    <li style="margin-bottom: var(--s-2);">✉️ info@blueskyacservices.com</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 BLUESKY AC SERVICES. All Rights Reserved.</p>
+            <p>&copy; 2026 BLUESKY AC SERVICES. All Rights Reserved. | Privacy Policy | Terms & Conditions</p>
         </div>
     </footer>
 
     <!-- CERTIFICATE MODAL -->
-    <div id="certModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modalImg" src="images/award_certificate.png" alt="Enlarged Certificate">
+    <div id="certModal" class="cert-modal">
+        <span class="close-cert-modal" onclick="closeCertModal()">&times;</span>
+        <img id="certImage" src="images/award_certificate.png" alt="Certificate">
     </div>
 
-    <!-- GALLERY LIGHTBOX MODAL -->
-    <div id="galleryLightbox" class="gallery-lightbox">
-        <span class="close-lightbox" onclick="closeGalleryLightbox()">&times;</span>
-        <img id="lightboxImage" src="" alt="Gallery Image">
+    <!-- FLOATING CONTACT BUTTONS -->
+    <div class="floating-contact">
+        <a href="tel:+917947120803" class="float-btn phone-btn"><i class="ph ph-phone-call"></i></a>
+        <a href="https://wa.me/917947120803" target="_blank" class="float-btn whatsapp-btn"><i class="ph ph-whatsapp-logo"></i></a>
     </div>
 
     <!-- JAVASCRIPT -->
@@ -463,31 +737,52 @@
         const navLinksList = document.getElementById('nav-links-list');
         mobileMenuBtn.addEventListener('click', function() {
             navLinksList.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinksList.classList.contains('active') ? '✕' : '☰';
+            mobileMenuBtn.innerHTML = navLinksList.classList.contains('active') ? '<i class="ph ph-x"></i>' : '<i class="ph ph-list"></i>';
         });
 
-        // --- NEW: STICKY DARK NAVIGATION ON SCROLL ---
-        const header = document.querySelector('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-        // ----------------------------------------------
-
-        // Certificate Modal
-        var certModal = document.getElementById("certModal");
-        var certImg = document.getElementById("certImg");
-        var closeCertBtn = document.querySelector(".close-modal");
-        certImg.onclick = function() { certModal.style.display = "flex"; }
-        closeCertBtn.onclick = function() { certModal.style.display = "none"; }
-        certModal.onclick = function(e) { if (e.target === certModal) certModal.style.display = "none"; }
-
-        // Scroll Animation Observer
+        // TAGLINE REVEAL ANIMATION
         document.addEventListener("DOMContentLoaded", function() {
-            const reveals = document.querySelectorAll('.reveal');
+            const tagline = document.getElementById('tagline-reveal');
+            const text = tagline.innerText;
+            tagline.innerHTML = '';
+            const words = text.split(" ");
+            words.forEach((word) => {
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.innerText = word + " ";
+                tagline.appendChild(span);
+            });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const wordSpans = entry.target.querySelectorAll('.word');
+                        wordSpans.forEach((span, index) => {
+                            setTimeout(() => { span.classList.add('active'); }, index * 100);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(tagline);
+        });
+
+        // --- USE CASE TAB LOGIC ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const useCasePanes = document.querySelectorAll('.use-case-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                useCasePanes.forEach(pane => pane.classList.remove('active'));
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // --- SCROLL ANIMATIONS (Industries & About) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const animatedElements = document.querySelectorAll('.reveal-industry, .reveal-about');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -495,71 +790,42 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.15 });
-            reveals.forEach(reveal => { observer.observe(reveal); });
+            }, { threshold: 0.2 });
+            
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
         });
 
-        // --- AUTO WIPING GALLERY LOGIC ---
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+                const icon = item.querySelector('.faq-question i');
+                icon.className = item.classList.contains('active') ? 'ph ph-caret-up' : 'ph ph-caret-down';
+            });
+        });
+
+        // Auto-Wiping Gallery
         const galleryTrack = document.getElementById('galleryTrack');
-        const gDots = document.querySelectorAll('.g-dot');
         const slides = document.querySelectorAll('.gallery-slide');
         let currentGalleryIndex = 0;
-        let galleryInterval;
-
+        
         function goToGallerySlide(index) {
             currentGalleryIndex = index;
             galleryTrack.style.transform = `translateX(-${currentGalleryIndex * 100}%)`;
-            
-            gDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentGalleryIndex);
-            });
-
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('active', i === currentGalleryIndex);
-            });
         }
 
-        function startGalleryAutoPlay() {
-            galleryInterval = setInterval(() => {
-                let nextIndex = (currentGalleryIndex + 1) % slides.length;
-                goToGallerySlide(nextIndex);
-            }, 2500); 
-        }
+        setInterval(() => {
+            let nextIndex = (currentGalleryIndex + 1) % slides.length;
+            goToGallerySlide(nextIndex);
+        }, 3000);
 
-        startGalleryAutoPlay();
-
-        const galleryContainer = document.querySelector('.gallery-container');
-        galleryContainer.addEventListener('mouseenter', () => clearInterval(galleryInterval));
-        galleryContainer.addEventListener('mouseleave', startGalleryAutoPlay);
-
-        // --- GALLERY LIGHTBOX LOGIC ---
-        const galleryLightbox = document.getElementById('galleryLightbox');
-        const lightboxImage = document.getElementById('lightboxImage');
-
-        function openGalleryLightbox(element) {
-            const imgSrc = element.querySelector('img').src;
-            lightboxImage.src = imgSrc;
-            galleryLightbox.classList.add('show');
-            document.body.style.overflow = 'hidden'; 
-        }
-
-        function closeGalleryLightbox() {
-            galleryLightbox.classList.remove('show');
-            document.body.style.overflow = 'auto';
-            setTimeout(() => { lightboxImage.src = ''; }, 300);
-        }
-
-        galleryLightbox.addEventListener('click', function(e) {
-            if (e.target === galleryLightbox) {
-                closeGalleryLightbox();
-            }
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && galleryLightbox.classList.contains('show')) {
-                closeGalleryLightbox();
-            }
-        });
+        // CERTIFICATE MODAL LOGIC
+        const certModal = document.getElementById('certModal');
+        function openCertModal() { certModal.classList.add('show'); }
+        function closeCertModal() { certModal.classList.remove('show'); }
+        certModal.addEventListener('click', function(e) { if (e.target === certModal) closeCertModal(); });
     </script>
 </body>
 </html>

@@ -4,35 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services | Bluesky AC Services</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Comprehensive HVAC services including VRF, AHU, Chillers, and Maintenance for factories and commercial buildings.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        /* Page Hero */
-        .page-hero {
-            position: relative;
-            height: 50vh;
-            min-height: 350px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+        /* --- DESIGN SYSTEM (Matched with index.html) --- */
+        :root {
+            --font-main: 'Geist', sans-serif;
+            --text-dark: #000000;
+            --text-light: #666666;
+            --bg-white: #ffffff;
+            --bg-light: #f4f7f9;
+            --accent-orange: #ff6b00;
+            --dark-navy: #0a192f;
+            --darker-navy: #060f1e;
+            --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
+            --text-xl: 20px; --text-2xl: 24px; --text-3xl: 30px; --text-4xl: 36px;
+            --text-5xl: 48px; --text-6xl: 60px;
+            --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+            --s-6: 32px; --s-7: 40px; --s-8: 48px; --s-9: 64px; --s-10: 80px; --s-11: 96px;
+            --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .page-hero-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95));
-        }
-        .page-hero h1 {
-            position: relative; z-index: 1; color: var(--white); font-size: 4rem; font-weight: 900; letter-spacing: -1px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background: var(--bg-white); color: var(--text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 
-        /* --- NEW: Interactive Image Overlay --- */
-        .card-img {
-            position: relative;
-            cursor: pointer;
+        /* TYPOGRAPHY */
+        .heading-1 { font-size: var(--text-6xl); line-height: 1.1; font-weight: 600; letter-spacing: -1.5px; }
+        .heading-2 { font-size: var(--text-5xl); line-height: 1.1; font-weight: 600; letter-spacing: -1px; }
+        .heading-3 { font-size: var(--text-4xl); line-height: 1.2; font-weight: 600; }
+
+        /* --- NAVIGATION (Matched with index.html) --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; padding: var(--s-4) var(--s-5); display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eaeaea; }
+        .logo { font-size: var(--text-3xl); font-weight: 700; text-decoration: none; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--accent-orange); }
+        .nav-links { display: flex; gap: var(--s-6); list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: var(--text-sm); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-orange); }
+        .btn-primary { background: var(--accent-orange); color: var(--bg-white); padding: var(--s-2) var(--s-4); border-radius: 4px; text-decoration: none; font-weight: 600; font-size: var(--text-sm); border: none; cursor: pointer; transition: transform 0.3s var(--ease-base); }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; background: none; border: none; color: var(--text-dark); }
+
+        /* PAGE HERO */
+        .page-hero { position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; margin-top: 70px; }
+        .page-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.95)); }
+        .page-hero h1 { position: relative; z-index: 1; color: var(--bg-white); font-size: var(--text-5xl); font-weight: 700; letter-spacing: -1px; }
+
+        /* GENERAL SECTIONS */
+        .section { padding: var(--s-9) var(--s-5); max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: var(--s-7); }
+        .section-header h2 { font-size: var(--text-4xl); font-weight: 600; margin-bottom: var(--s-3); }
+        .section-header p { font-size: var(--text-lg); color: var(--text-light); }
+
+        /* --- SERVICE CARDS GRID --- */
+        .grid-container { display: grid; grid-template-columns: 1fr; gap: var(--s-5); }
+        @media (min-width: 768px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .grid-container { grid-template-columns: repeat(3, 1fr); } }
+
+        .service-card {
+            background: var(--bg-white);
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
             overflow: hidden;
-            height: 250px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s var(--ease-base), box-shadow 0.4s var(--ease-base);
+            opacity: 0;
+            transform: translateY(30px);
         }
         
+        /* Scroll Reveal Active State */
+        .service-card.active { opacity: 1; transform: translateY(0); }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        .card-img {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-base);
+        }
+
+        .service-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
         /* Hover Overlay */
         .img-overlay {
             position: absolute;
@@ -47,220 +115,264 @@
             z-index: 2;
         }
 
-        .card-img:hover .img-overlay {
-            opacity: 1;
-        }
+        .card-img:hover .img-overlay { opacity: 1; }
 
-        .card-img:hover img {
-            transform: scale(1.1); /* Zoom effect on hover */
-        }
-
-        .img-overlay svg {
-            width: 40px; height: 40px;
-            stroke: var(--white);
-            margin-bottom: 10px;
+        .img-overlay i {
+            font-size: 32px;
+            color: var(--bg-white);
+            margin-bottom: var(--s-2);
             transform: translateY(10px);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s var(--ease-base);
         }
 
         .img-overlay span {
-            color: var(--white);
-            font-weight: 700;
-            font-size: 0.9rem;
+            color: var(--bg-white);
+            font-weight: 600;
+            font-size: var(--text-sm);
             text-transform: uppercase;
             letter-spacing: 1px;
             transform: translateY(10px);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s var(--ease-base);
         }
 
-        .card-img:hover .img-overlay svg,
+        .card-img:hover .img-overlay i,
         .card-img:hover .img-overlay span {
             transform: translateY(0);
         }
 
-        /* Lightbox specific styles */
+        .card-content {
+            padding: var(--s-5);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--accent-orange);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            margin-bottom: var(--s-4);
+            margin-top: -45px; /* Pulls it up over the image */
+            position: relative;
+            z-index: 3;
+            border: 4px solid var(--bg-white);
+        }
+
+        .card-content h3 {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            margin-bottom: var(--s-2);
+        }
+
+        .card-content p {
+            color: var(--text-light);
+            font-size: var(--text-base);
+            line-height: 1.6;
+            margin-bottom: var(--s-4);
+            flex-grow: 1;
+        }
+
+        /* --- LIGHTBOX MODAL --- */
         .lightbox { 
-            display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; 
-            background-color: rgba(10, 25, 47, 0.95); backdrop-filter: blur(10px); 
+            display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; 
+            background-color: rgba(6, 15, 30, 0.95); backdrop-filter: blur(10px); 
             align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; flex-direction: column; 
         }
         .lightbox.show { display: flex; opacity: 1; }
+        
         .lightbox-content { 
-            max-width: 90%; max-height: 85vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
-            transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            border: 4px solid var(--white); object-fit: contain; background: #000; 
+            max-width: 90%; max-height: 85vh; border-radius: 10px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            transform: scale(0.8); transition: transform 0.4s var(--ease-base); 
+            border: 4px solid var(--bg-white); object-fit: contain; background: #000; 
         }
+        
         .lightbox.show .lightbox-content { transform: scale(1); }
-        .close-lightbox { position: absolute; top: 30px; right: 40px; color: white; font-size: 45px; cursor: pointer; transition: 0.3s; z-index: 10000; text-shadow: 0 0 10px rgba(0,0,0,0.8);}
-        .close-lightbox:hover { color: var(--accent-orange); }
-        .lightbox-caption { color: white; margin-top: 20px; font-size: 1.2rem; font-weight: 600; letter-spacing: 1px;}
+        
+        .close-lightbox { 
+            position: absolute; top: 20px; right: 30px; color: white; 
+            font-size: 40px; cursor: pointer; transition: 0.3s; 
+            z-index: 2001; text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        
+        .close-lightbox:hover { color: var(--accent-orange); transform: rotate(90deg); }
+        
+        .lightbox-caption { 
+            color: white; margin-top: var(--s-4); font-size: var(--text-lg); 
+            font-weight: 600; letter-spacing: 1px;
+        }
+
+        /* --- FOOTER (Matched with index.html) --- */
+        footer { background: var(--darker-navy); color: #94a3b8; padding: var(--s-9) var(--s-5) var(--s-4); }
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-6); max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { color: var(--bg-white); font-size: var(--text-lg); margin-bottom: var(--s-4); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: var(--s-2); }
+        .footer-col a { color: #94a3b8; text-decoration: none; font-size: var(--text-sm); transition: color 0.3s; }
+        .footer-col a:hover { color: var(--bg-white); }
+        .footer-bottom { text-align: center; margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid #1e293b; font-size: var(--text-xs); }
+
+        /* SOCIAL ICONS */
+        .social-icons { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
+        .social-icons a { display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 50%; color: var(--bg-white); transition: 0.3s; }
+        .social-icons a:hover { background: var(--accent-orange); transform: translateY(-3px); }
+        .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
 
         /* --- RESPONSIVE DESIGN --- */
+        @media (min-width: 768px) {
+            .footer-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
         @media (max-width: 768px) {
-            .page-hero { height: 35vh; min-height: 250px; }
-            .page-hero h1 { font-size: 2.5rem; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-white); flex-direction: column; padding: var(--s-5); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-top: 1px solid #eaeaea; gap: var(--s-4); align-items: flex-start; }
+            .nav-links.active { display: flex; }
+            .nav-links a { color: var(--text-dark); font-size: var(--text-base); width: 100%; padding: var(--s-2) 0; }
+            .nav-links .btn-primary { width: 100%; text-align: center; padding: var(--s-3); margin-top: var(--s-2); }
+
+            .page-hero { height: 35vh; min-height: 250px; margin-top: 60px; }
+            .page-hero h1 { font-size: var(--text-3xl); }
+            .section { padding: var(--s-7) var(--s-4); }
+            .section-header h2 { font-size: var(--text-3xl); }
             
-            .section { padding: 60px 20px; }
-            .section-header { margin-bottom: 40px; }
-            .section-header h2 { font-size: 2rem; }
-            
-            .grid-container { grid-template-columns: 1fr; }
-            .card-img { height: 220px; }
-            .card-content { padding: 30px 20px; }
-            .card-content h3 { font-size: 1.3rem; }
-            
-            /* Lightbox Mobile */
             .lightbox-content { max-width: 95%; max-height: 80vh; border-width: 2px; }
             .close-lightbox { top: 15px; right: 20px; font-size: 35px; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo-container">
-                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M5,35 Q40,10 70,35 T95,35" stroke-width="10" /><path d="M15,55 Q45,30 75,55 T95,55" stroke-width="10" /><path d="M5,75 Q40,50 70,75 T95,75" stroke-width="10" /></svg>
-                <div class="logo-text">BLUESKY <span>AC SERVICES</span></div>
-            </a>
-            <div class="menu-toggle" id="mobile-menu">☰</div>
+
+    <!-- HEADER (Matched with index.html) -->
+    <header id="navbar">
+        <a href="index.html" class="logo">
+            <i class="ph ph-wind" style="font-size: 28px; color: var(--accent-orange);"></i>
+            BLUESKY <span>AC</span>
+        </a>
+        <button class="menu-toggle" id="mobile-menu"><i class="ph ph-list"></i></button>
+        <nav>
             <ul class="nav-links" id="nav-links-list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
-                <li class="dropdown">
-                    <a href="services.html" class="active">Services ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="services.html">VRF System</a></li>
-                        <li><a href="services.html">AHU & Ducting</a></li>
-                        <li><a href="services.html">Chiller Plants</a></li>
-                        <li><a href="services.html">Central AC</a></li>
-                        <li><a href="services.html">Maintenance & AMC</a></li>
-                    </ul>
-                </li>
+                <li><a href="services.html" class="active">Services</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="clients.html">Clients</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="contact.html" class="btn-quote">Get Quote</a></li>
+                <li><a href="contact.html" class="btn-primary">Request a Quote</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
-    <!-- HERO -->
+    <!-- PAGE HERO -->
     <section class="page-hero">
         <div class="page-hero-overlay"></div>
         <h1>Our Services</h1>
     </section>
 
     <!-- SERVICES GRID -->
-    <section class="section bg-light">
-        <div class="section-header reveal">
-            <h4>What We Do</h4>
+    <section class="section">
+        <div class="section-header">
             <h2>Comprehensive HVAC Solutions</h2>
+            <p>We cover everything from design engineering supervision to post-installation support.</p>
         </div>
         
         <div class="grid-container">
             <!-- Service 1 -->
-            <div class="service-card reveal">
+            <div class="service-card reveal-card">
                 <div class="card-img" onclick="openLightbox('images/VRF.png', 'VRF/ VRV System')">
                     <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="VRF">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-snowflake"></i></div>
                     <h3>VRF / VRV Systems</h3>
                     <p>Energy-efficient Variable Refrigerant Flow systems for offices and commercial buildings.</p>
                 </div>
             </div>
 
             <!-- Service 2 -->
-            <div class="service-card reveal" style="transition-delay: 0.1s;">
+            <div class="service-card reveal-card" style="transition-delay: 0.1s;">
                 <div class="card-img" onclick="openLightbox('images/AHU.png', 'AHU & Ducting Installation')">
                     <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AHU">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-fan"></i></div>
                     <h3>AHU & Ducting</h3>
                     <p>Custom Air Handling Unit installation, insulation, and ducting work for optimal airflow.</p>
                 </div>
             </div>
 
             <!-- Service 3 -->
-            <div class="service-card reveal" style="transition-delay: 0.2s;">
+            <div class="service-card reveal-card" style="transition-delay: 0.2s;">
                 <div class="card-img" onclick="openLightbox('images/chiller.png', 'Industrial Chiller Plant')">
                     <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chiller">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-thermometer-cold"></i></div>
                     <h3>Chiller Plants</h3>
                     <p>Heavy-duty industrial chiller plants for manufacturing units and large facilities.</p>
                 </div>
             </div>
 
             <!-- Service 4 -->
-            <div class="service-card reveal">
+            <div class="service-card reveal-card">
                 <div class="card-img" onclick="openLightbox('images/central-ac.png', 'Central AC Installation')">
                     <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Central AC">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-buildings"></i></div>
                     <h3>Central AC Systems</h3>
                     <p>Complete centralized AC systems for commercial spaces, including cassette and ductable units.</p>
                 </div>
             </div>
 
             <!-- Service 5 -->
-            <div class="service-card reveal" style="transition-delay: 0.1s;">
+            <div class="service-card reveal-card" style="transition-delay: 0.1s;">
                 <div class="card-img" onclick="openLightbox('images/industrial-cool.jpg', 'Industrial Cooling Setup')">
                     <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Industrial">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-factory"></i></div>
                     <h3>Industrial Cooling</h3>
                     <p>Heavy-duty cooling solutions for factories and plants, including cooling towers and package ACs.</p>
                 </div>
             </div>
 
             <!-- Service 6 -->
-            <div class="service-card reveal" style="transition-delay: 0.2s;">
+            <div class="service-card reveal-card" style="transition-delay: 0.2s;">
                 <div class="card-img" onclick="openLightbox('images/maintainence.png', 'Technician Performing Maintenance')">
                     <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maintenance">
                     <div class="img-overlay">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
-                    </div>
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                     </div>
                 </div>
                 <div class="card-content">
+                    <div class="card-icon"><i class="ph ph-wrench"></i></div>
                     <h3>Maintenance & AMC</h3>
                     <p>24/7 preventive maintenance and troubleshooting support for all types of AC systems.</p>
                 </div>
@@ -268,7 +380,7 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (Matched with index.html) -->
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
@@ -290,6 +402,7 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
+            
             <div class="footer-col">
                 <h4>Contact Us</h4>
                 <ul>
@@ -318,7 +431,7 @@
         const navLinksList = document.getElementById('nav-links-list');
         mobileMenuBtn.addEventListener('click', function() {
             navLinksList.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinksList.classList.contains('active') ? '✕' : '☰';
+            mobileMenuBtn.innerHTML = navLinksList.classList.contains('active') ? '<i class="ph ph-x"></i>' : '<i class="ph ph-list"></i>';
         });
 
         // Lightbox Logic
@@ -331,13 +444,13 @@
             lightboxImg.src = imageSrc;
             lightboxCaption.textContent = captionText;
             lightbox.classList.add("show");
-            document.body.style.overflow = "hidden"; // Stop background scrolling
+            document.body.style.overflow = "hidden"; 
         }
         
         function closeLightbox() {
             lightbox.classList.remove("show");
             document.body.style.overflow = "auto";
-            setTimeout(() => { lightboxImg.src = ""; }, 300); // Clear image after fade out
+            setTimeout(() => { lightboxImg.src = ""; }, 300); 
         }
         
         closeBtn.addEventListener("click", closeLightbox);
@@ -348,9 +461,9 @@
             if (e.key === "Escape" && lightbox.classList.contains("show")) closeLightbox(); 
         });
 
-        // Scroll Animations
+        // --- SCROLL REVEAL ANIMATION FOR CARDS ---
         document.addEventListener("DOMContentLoaded", function() {
-            const reveals = document.querySelectorAll('.reveal');
+            const cards = document.querySelectorAll('.reveal-card');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -359,7 +472,10 @@
                     }
                 });
             }, { threshold: 0.15 });
-            reveals.forEach(reveal => { observer.observe(reveal); });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
         });
     </script>
 </body>
