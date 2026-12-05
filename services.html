@@ -100,7 +100,39 @@
         .service-card:hover .card-img img {
             transform: scale(1.1);
         }
+        /* --- CUSTOM LOGO STYLES (Updated for Image) --- */
+        .custom-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            user-select: none;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            height: 48px; /* Adjusted height to fit navbar nicely */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2px;
+        }
 
+        .logo-icon img {
+            height: 100%;
+            width: auto;
+            max-width: 160px; /* Prevents it from becoming too wide */
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-bottom {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
         /* Hover Overlay */
         .img-overlay {
             position: absolute;
@@ -245,14 +277,17 @@
             .close-lightbox { top: 15px; right: 20px; font-size: 35px; }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
     <!-- HEADER (Matched with index.html) -->
     <header id="navbar">
-        <a href="index.html" class="logo">
-            <i class="ph ph-wind" style="font-size: 28px; color: var(--accent-orange);"></i>
-            BLUESKY <span>AC</span>
+        <a href="index.html" class="custom-logo">
+            <div class="logo-icon">
+                <img src="images/logo-bs.jpeg" alt="Bluesky AC">
+            </div>
+           <div class="logo-bottom">BLUESKY AC SERVICES</div>
         </a>
         <button class="menu-toggle" id="mobile-menu"><i class="ph ph-list"></i></button>
         <nav>
@@ -285,7 +320,7 @@
             <!-- Service 1 -->
             <div class="service-card reveal-card">
                 <div class="card-img" onclick="openLightbox('images/VRF.png', 'VRF/ VRV System')">
-                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="VRF">
+                    <img src="images/VRF-system-intro.png" alt="VRF">
                     <div class="img-overlay">
                         <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
@@ -301,7 +336,7 @@
             <!-- Service 2 -->
             <div class="service-card reveal-card" style="transition-delay: 0.1s;">
                 <div class="card-img" onclick="openLightbox('images/AHU.png', 'AHU & Ducting Installation')">
-                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AHU">
+                    <img src="images/ahu-service.jpeg" alt="AHU">
                     <div class="img-overlay">
                         <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
@@ -317,7 +352,7 @@
             <!-- Service 3 -->
             <div class="service-card reveal-card" style="transition-delay: 0.2s;">
                 <div class="card-img" onclick="openLightbox('images/chiller.png', 'Industrial Chiller Plant')">
-                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chiller">
+                    <img src="images/chiller-service.jpeg" alt="Chiller">
                     <div class="img-overlay">
                         <i class="ph ph-magnifying-glass-plus"></i>
                         <span>Click to View</span>
@@ -480,3 +515,9 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
