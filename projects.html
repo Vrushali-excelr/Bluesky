@@ -7,54 +7,154 @@
     <meta name="description" content="View our portfolio of industrial and commercial HVAC installations, including chiller plants, VRF systems, and AHU setups.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
         /* --- DESIGN SYSTEM (Matched with index.html) --- */
         :root {
-            --font-main: 'Geist', sans-serif;
-            --text-dark: #000000;
-            --text-light: #666666;
-            --bg-white: #ffffff;
-            --bg-light: #f4f7f9;
-            --accent-orange: #ff6b00;
-            --dark-navy: #0a192f;
-            --darker-navy: #060f1e;
+            --navy: #101D30;
+            --sand: #E8D8C2;
+            --red: #D9272E;
+            --white: #FFFFFF;
+            
+            --font-main: 'Outfit', sans-serif;
+            --text-dark: #101D30;
+            --text-light: #5a6b7c;
+            
+            /* Typography Scale */
             --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
-            --text-xl: 20px; --text-2xl: 24px; --text-3xl: 30px; --text-4xl: 36px;
-            --text-5xl: 48px; --text-6xl: 60px;
-            --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-            --s-6: 32px; --s-7: 40px; --s-8: 48px; --s-9: 64px; --s-10: 80px; --s-11: 96px;
-            --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+            --text-xl: 22px; --text-2xl: 28px; --text-3xl: 36px; --text-4xl: 42px;
+            --text-5xl: 56px;
+            
+            /* Spacing */
+            --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 32px;
+            --s-6: 48px; --s-7: 64px; --s-8: 80px; --s-9: 120px;
+            
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-main); background: var(--bg-white); color: var(--text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        body { 
+            font-family: var(--font-main); 
+            background: var(--white); 
+            color: var(--text-dark); 
+            line-height: 1.5; 
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
 
-        /* TYPOGRAPHY */
-        .heading-1 { font-size: var(--text-6xl); line-height: 1.1; font-weight: 600; letter-spacing: -1.5px; }
-        .heading-2 { font-size: var(--text-5xl); line-height: 1.1; font-weight: 600; letter-spacing: -1px; }
-        .heading-3 { font-size: var(--text-4xl); line-height: 1.2; font-weight: 600; }
+        /* --- TYPOGRAPHY UTILS --- */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--red);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--s-3);
+        }
+        .section-label::before {
+            content: ""; display: block; width: 3px; height: 14px; background: var(--red);
+        }
 
-        /* NAVIGATION */
-        header { position: fixed; top: 0; left: 0; width: 100%; padding: var(--s-4) var(--s-5); display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eaeaea; }
-        .logo { font-size: var(--text-3xl); font-weight: 700; text-decoration: none; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
-        .logo span { color: var(--accent-orange); }
-        .nav-links { display: flex; gap: var(--s-5); list-style: none; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: var(--text-sm); transition: color 0.3s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent-orange); }
-        .btn-primary { background: var(--accent-orange); color: var(--bg-white); padding: var(--s-2) var(--s-4); border-radius: 4px; text-decoration: none; font-weight: 600; font-size: var(--text-sm); border: none; cursor: pointer; transition: transform 0.3s var(--ease-base); }
-        .btn-primary:hover { transform: translateY(-2px); }
-        .menu-toggle { display: none; font-size: 24px; cursor: pointer; background: none; border: none; color: var(--text-dark); }
+        /* --- CUSTOM LOGO STYLES --- */
+        .custom-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            user-select: none;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2px;
+        }
+
+        .logo-icon img {
+            height: 100%;
+            width: auto;
+            max-width: 190px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-bottom {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: var(--s-3) var(--s-5);
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--white); z-index: 1000;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .nav-links { display: flex; gap: var(--s-5); align-items: center; }
+        .nav-links a { font-size: var(--text-sm); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--red); }
+        
+        .btn-nav {
+            background: var(--red); color: var(--white);
+            padding: 10px 20px; border-radius: 4px; font-weight: 600; font-size: var(--text-sm);
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: background 0.3s;
+        }
+        .btn-nav:hover { background: #b51c22; }
+        .mobile-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: var(--navy); }
+
+        /* --- MOBILE DROPDOWN MENU --- */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background:#0a192f;
+            color: var(--white);
+            flex-direction: column;
+            padding: 10px 24px 24px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.10);
+            border-top: 1px solid #f0f0f0;
+            z-index: 999;
+        }
+        .mobile-menu a {
+            padding: 12px 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--white);
+            display: block;
+        }
+        .mobile-menu a.active, .mobile-menu a:hover { color: var(--red); }
+        .mobile-menu.open { display: flex !important; }
 
         /* PAGE HERO */
-        .page-hero { position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; background: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; margin-top: 70px; }
-        .page-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.95)); }
-        .page-hero h1 { position: relative; z-index: 1; color: var(--bg-white); font-size: var(--text-5xl); font-weight: 700; letter-spacing: -1px; }
+        .page-hero { 
+            position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; 
+            background: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; 
+            margin-top: 70px; 
+        }
+        .page-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(16, 29, 48, 0.8), rgba(16, 29, 48, 0.95)); }
+        .page-hero h1 { position: relative; z-index: 1; color: var(--white); font-size: var(--text-5xl); font-weight: 700; letter-spacing: -1px; }
 
         /* GENERAL SECTIONS */
-        .section { padding: var(--s-9) var(--s-5); max-width: 1200px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: var(--s-7); }
-        .section-header h2 { font-size: var(--text-4xl); font-weight: 600; margin-bottom: var(--s-3); }
+        .section { padding: var(--s-7) var(--s-5); max-width: 1300px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: var(--s-6); }
+        .section-header h2 { font-size: var(--text-4xl); font-weight: 700; color: var(--navy); margin-bottom: var(--s-3); letter-spacing: -1px; }
         .section-header p { font-size: var(--text-lg); color: var(--text-light); }
 
         /* --- PROJECT MASONRY GRID --- */
@@ -69,15 +169,15 @@
 
         .project-card {
             position: relative;
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             margin-bottom: var(--s-4);
             break-inside: avoid;
             cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(16,29,48,0.08);
             opacity: 0;
-            transform: translateY(30px);
-            transition: transform 0.6s var(--ease-base), box-shadow 0.4s var(--ease-base), opacity 0.6s var(--ease-base);
+            transform: translateY(20px);
+            transition: transform 0.6s var(--ease), box-shadow 0.4s var(--ease), opacity 0.6s var(--ease);
         }
 
         /* Animation Active State */
@@ -87,14 +187,14 @@
         }
 
         .project-card:hover {
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            box-shadow: 0 15px 30px rgba(16,29,48,0.15);
         }
 
         .project-card img {
             width: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.6s var(--ease-base);
+            transition: transform 0.6s var(--ease);
         }
 
         /* Varying heights for masonry effect */
@@ -113,7 +213,7 @@
         .project-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(10, 25, 47, 0.75);
+            background: rgba(16, 29, 48, 0.75);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -127,20 +227,20 @@
 
         .project-overlay i {
             font-size: 40px;
-            color: var(--bg-white);
+            color: var(--white);
             margin-bottom: var(--s-2);
             transform: translateY(15px);
-            transition: transform 0.3s var(--ease-base);
+            transition: transform 0.3s var(--ease);
         }
 
         .project-overlay span {
-            color: var(--bg-white);
+            color: var(--white);
             font-weight: 700;
             font-size: var(--text-sm);
             text-transform: uppercase;
             letter-spacing: 1.5px;
             transform: translateY(15px);
-            transition: transform 0.3s var(--ease-base);
+            transition: transform 0.3s var(--ease);
         }
 
         .project-card:hover .project-overlay i,
@@ -149,143 +249,114 @@
         }
 
         /* --- INFO CARDS --- */
-        .info-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-6); margin-top: var(--s-9); }
+        .info-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-5); margin-top: var(--s-7); }
         @media (min-width: 768px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
         
-        .info-card { background: var(--bg-light); border-radius: 12px; padding: var(--s-6); border-top: 5px solid var(--accent-orange); }
-        .info-icon { width: 60px; height: 60px; background: rgba(255, 107, 0, 0.1); color: var(--accent-orange); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; margin-bottom: var(--s-4); }
-        .info-card h2 { font-size: var(--text-2xl); color: var(--dark-navy); margin-bottom: var(--s-3); }
+        .info-card { background: #f8f9fa; border-radius: 8px; padding: var(--s-6); border-top: 4px solid var(--red); }
+        .info-icon { width: 60px; height: 60px; background: rgba(217, 39, 46, 0.1); color: var(--red); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; margin-bottom: var(--s-4); }
+        .info-card h2 { font-size: var(--text-2xl); color: var(--navy); margin-bottom: var(--s-3); font-weight: 700; }
         .info-card p { font-size: var(--text-base); color: var(--text-light); margin-bottom: var(--s-3); line-height: 1.6; }
         .service-list { list-style: none; }
-        .service-list li { display: flex; align-items: flex-start; gap: var(--s-2); margin-bottom: var(--s-2); font-weight: 500; color: var(--text-dark); font-size: var(--text-sm); }
-        .service-list li i { color: var(--accent-orange); font-size: 18px; margin-top: 2px; }
+        .service-list li { display: flex; align-items: flex-start; gap: var(--s-2); margin-bottom: var(--s-2); font-weight: 500; color: var(--navy); font-size: var(--text-sm); }
+        .service-list li i { color: var(--red); font-size: 18px; margin-top: 2px; }
 
         /* --- ANIMATED PROJECT MODAL --- */
         .project-modal {
             display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(6, 15, 30, 0.95); backdrop-filter: blur(10px);
+            background-color: rgba(11, 21, 36, 0.95); backdrop-filter: blur(10px);
             align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease;
         }
         .project-modal.show { display: flex; opacity: 1; }
         
         .modal-wrapper {
-            background: var(--bg-white); border-radius: 15px; max-width: 1100px; width: 90%; max-height: 90vh;
+            background: var(--white); border-radius: 8px; max-width: 1100px; width: 90%; max-height: 90vh;
             display: flex; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-            transform: scale(0.8); transition: transform 0.4s var(--ease-base);
+            transform: scale(0.9); transition: transform 0.4s var(--ease);
         }
         .project-modal.show .modal-wrapper { transform: scale(1); }
 
         .modal-left { flex: 1.5; background: #000; display: flex; align-items: center; justify-content: center; }
         .modal-left img { width: 100%; height: 100%; max-height: 90vh; object-fit: contain; }
 
-        .modal-right { flex: 1; padding: var(--s-7); display: flex; flex-direction: column; justify-content: center; background: var(--bg-white); position: relative;}
+        .modal-right { flex: 1; padding: var(--s-6); display: flex; flex-direction: column; justify-content: center; background: var(--white); position: relative;}
         
         .modal-company-logo { width: 80px; height: auto; margin-bottom: var(--s-4); object-fit: contain; }
 
-        .modal-right h2 { font-size: var(--text-2xl); color: var(--dark-navy); margin-bottom: var(--s-2); line-height: 1.2; }
-        .modal-location { font-size: var(--text-xs); font-weight: 700; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: var(--s-4); }
+        .modal-right h2 { font-size: var(--text-2xl); color: var(--navy); margin-bottom: var(--s-2); line-height: 1.2; font-weight: 700; }
+        .modal-location { font-size: var(--text-xs); font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: var(--s-4); }
         .modal-desc { font-size: var(--text-base); color: var(--text-light); line-height: 1.8; }
 
-        .close-project-modal { position: absolute; top: var(--s-4); right: var(--s-5); color: var(--dark-navy); font-size: 35px; font-weight: bold; cursor: pointer; transition: 0.3s; line-height: 1; }
-        .close-project-modal:hover { color: var(--accent-orange); transform: rotate(90deg); }
-       
-        /* --- CUSTOM LOGO STYLES (Updated for Image) --- */
-        .custom-logo {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1;
-            user-select: none;
-            text-decoration: none;
-        }
-        
-        .logo-icon {
-            height: 48px; /* Adjusted height to fit navbar nicely */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 2px;
-        }
+        .close-project-modal { position: absolute; top: var(--s-3); right: var(--s-4); color: var(--navy); font-size: 35px; font-weight: bold; cursor: pointer; transition: 0.3s; line-height: 1; }
+        .close-project-modal:hover { color: var(--red); transform: rotate(90deg); }
 
-        .logo-icon img {
-            height: 100%;
-            width: auto;
-            max-width: 160px; /* Prevents it from becoming too wide */
-            object-fit: contain;
-            display: block;
-        }
-
-        .logo-bottom {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--navy);
-            letter-spacing: 1.5px;
-            margin-top: 2px;
-        }
-        /* --- FOOTER (Matched with index.html) --- */
-        footer { background: var(--darker-navy); color: #94a3b8; padding: var(--s-9) var(--s-5) var(--s-4); }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: var(--s-7); max-width: 1200px; margin: 0 auto; }
-        .footer-col h4 { color: var(--bg-white); font-size: var(--text-lg); margin-bottom: var(--s-4); }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: var(--s-2); font-size: var(--text-sm); }
-        .footer-col a { color: #94a3b8; text-decoration: none; font-size: var(--text-sm); transition: color 0.3s; }
-        .footer-col a:hover { color: var(--bg-white); }
-        .footer-bottom { text-align: center; margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid #1e293b; font-size: var(--text-xs); }
-        
-        .social-icons { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
-        .social-icons a { display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 50%; color: var(--bg-white); transition: 0.3s; }
-        .social-icons a:hover { background: var(--accent-orange); transform: translateY(-3px); }
-        .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
+        /* --- FOOTER (Matched exactly with index.html) --- */
+        footer { background: #0b1524; color: #8c9db0; padding: var(--s-6) var(--s-5) var(--s-3); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: var(--s-5); max-width: 1300px; margin: 0 auto; }
+        .footer-logo .logo-bottom { color: #8c9db0; }
+        .footer-col h4 { color: var(--white); font-size: var(--text-sm); margin-bottom: var(--s-3); }
+        .footer-col ul li { margin-bottom: var(--s-2); font-size: var(--text-xs); }
+        .footer-col ul li a:hover { color: var(--sand); }
+        .footer-bottom { text-align: center; margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid rgba(255,255,255,0.05); font-size: 10px; }
 
         /* --- RESPONSIVE DESIGN --- */
-        @media (max-width: 768px) {
-            .menu-toggle { display: block; }
-            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-white); flex-direction: column; padding: var(--s-5); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-top: 1px solid #eaeaea; gap: var(--s-4); align-items: flex-start; }
-            .nav-links.active { display: flex; }
-            .nav-links a { color: var(--text-dark); font-size: var(--text-base); width: 100%; padding: var(--s-2) 0; }
-            .nav-links .btn-primary { width: 100%; text-align: center; padding: var(--s-3); margin-top: var(--s-2); }
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
 
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            header > .btn-nav { display: none; }
+            .mobile-toggle { display: block; }
             .page-hero { height: 35vh; min-height: 250px; margin-top: 60px; }
             .page-hero h1 { font-size: var(--text-3xl); }
-            .section { padding: var(--s-7) var(--s-4); }
+            .section { padding: var(--s-6) var(--s-4); }
             .section-header h2 { font-size: var(--text-3xl); }
             
-            .info-grid { grid-template-columns: 1fr; gap: var(--s-5); margin-top: var(--s-7); }
+            .info-grid { grid-template-columns: 1fr; gap: var(--s-4); margin-top: var(--s-5); }
             .info-card { padding: var(--s-5) var(--s-4); }
             
             .modal-wrapper { flex-direction: column; max-height: 90vh; overflow-y: auto; }
             .modal-left { flex: none; height: 35vh; }
             .modal-right { padding: var(--s-5) var(--s-4); }
             .modal-right h2 { font-size: var(--text-xl); }
-            .close-project-modal { color: var(--bg-white); text-shadow: 0 0 10px black; z-index: 10; top: 10px; right: 15px; }
+            .close-project-modal { color: var(--white); text-shadow: 0 0 10px black; z-index: 10; top: 10px; right: 15px; }
 
-            .footer-grid { grid-template-columns: 1fr; gap: var(--s-6); text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: var(--s-4); }
+            .footer-col ul { display: flex; flex-direction: column; align-items: center; }
         }
     </style>
-    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
-    <!-- HEADER (Matched with index.html) -->
-    <header id="navbar">
+    <!-- NAVIGATION (Matched exactly with index.html) -->
+    <header>
         <a href="index.html" class="custom-logo">
             <div class="logo-icon">
                 <img src="images/logo-bs.jpeg" alt="Bluesky AC">
             </div>
-           <div class="logo-bottom">BLUESKY AC SERVICES</div>
+            <div class="logo-bottom">BLUESKY AC SERVICES</div>
         </a>
-        <button class="menu-toggle" id="mobile-menu"><i class="ph ph-list"></i></button>
-        <nav>
-            <ul class="nav-links" id="nav-links-list">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="clients.html">Clients</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="contact.html" class="btn-primary">Request a Quote</a></li>
-            </ul>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="clients.html">Clients</a>
+            <a href="contact.html">Contact</a>
         </nav>
+        <a href="contact.html" class="btn-nav"><i class="ph ph-paper-plane-tilt"></i> Request a Quote</a>
+        <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()">&#9776;</button>
+
+        <!-- Mobile Dropdown -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="clients.html">Clients</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="btn-nav"><i class="ph ph-paper-plane-tilt"></i> Request a Quote</a>
+        </div>
     </header>
 
     <!-- PAGE HERO -->
@@ -296,7 +367,8 @@
 
     <!-- PROJECTS SECTION -->
     <section class="section">
-        <div class="section-header">
+        <div class="section-header reveal">
+            <div class="section-label">Our Portfolio</div>
             <h2>Recent Installations</h2>
             <p>A showcase of our recent installations and maintenance work for leading industrial clients.</p>
         </div>
@@ -306,7 +378,7 @@
             
             <!-- Project 1 -->
             <div class="project-card reveal-project" onclick="openProjectModal(
-                'images/chiller-project.png', 
+                'images/chiller-.png', 
                 'images/lupin_logo.png', 
                 '1000 TR Chiller Plant', 
                 'Pune | Industrial Installation', 
@@ -397,7 +469,7 @@
         </div>
 
         <!-- INFO CARDS -->
-        <div class="info-grid">
+        <div class="info-grid reveal">
             <div class="info-card">
                 <div class="info-icon"><i class="ph ph-eye"></i></div>
                 <h2>Our Vision & Safety</h2>
@@ -419,17 +491,17 @@
         </div>
     </section>
 
-    <!-- FOOTER (Matched with index.html) -->
+    <!-- FOOTER (Matched exactly with index.html) -->
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>BLUESKY AC SERVICES</h4>
-                <p style="font-size: var(--text-sm); margin-bottom: var(--s-4);">Your trusted partner for complete HVAC & industrial cooling solutions.</p>
-                <div class="social-icons">
-                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-                    <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-                </div>
+                <a href="index.html" class="custom-logo" style="align-items: flex-start; margin-bottom: var(--s-3);">
+                    <div class="logo-top" style="font-size: 24px;">
+                        <span class="logo-b">B</span><span class="logo-s" style="color: var(--white);">S</span>
+                    </div>
+                    <div class="logo-bottom" style="color: #8c9db0;">AC SERVICES</div>
+                </a>
+                <p style="font-size: var(--text-xs); line-height: 1.6; margin-bottom: var(--s-3); max-width: 300px;">Bluesky AC Services provides reliable and efficient HVAC solutions for commercial, industrial and institutional spaces.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
@@ -442,16 +514,27 @@
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Contact</h4>
+                <h4>Our Services</h4>
                 <ul>
-                    <li>📍 Office No 11, Ram Radha Appartment, Dange Chowk, Chinchwad, Pune-411035</li>
-                    <li>📞 +91 7947120803</li>
-                    <li>✉️ info@blueskyacservices.com</li>
+                    <li><a href="services.html#vrf-vrv">VRF & VRV Systems</a></li>
+                    <li><a href="services.html#chiller-plants">Chiller Plants</a></li>
+                    <li><a href="services.html#ahu-systems">AHU Systems</a></li>
+                    <li><a href="services.html#central-ac">Central AC</a></li>
+                    <li><a href="services.html#annual-maintenance">Annual Maintenance</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li style="display: flex; gap: 8px; margin-bottom: 8px;"><i class="ph ph-map-pin" style="margin-top: 3px;"></i> <span>Latur, Maharashtra - 413512, India</span></li>
+                    <li style="display: flex; gap: 8px; margin-bottom: 8px;"><i class="ph ph-phone"></i> <span>+91 98765 43210</span></li>
+                    <li style="display: flex; gap: 8px; margin-bottom: 8px;"><i class="ph ph-envelope-simple"></i> <span>info@blueskyacservices.in</span></li>
+                    <li style="display: flex; gap: 8px;"><i class="ph ph-globe"></i> <span>www.blueskyacservices.in</span></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 BLUESKY AC SERVICES. All Rights Reserved. | Privacy Policy | Terms & Conditions</p>
+            <p>&copy; 2026 Bluesky AC Services. All rights reserved. | Privacy Policy | Terms & Conditions</p>
         </div>
     </footer>
 
@@ -473,12 +556,27 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobile-menu');
-        const navLinksList = document.getElementById('nav-links-list');
-        mobileMenuBtn.addEventListener('click', function() {
-            navLinksList.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinksList.classList.contains('active') ? '<i class="ph ph-x"></i>' : '<i class="ph ph-list"></i>';
+        // MOBILE MENU
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobileMenu');
+            var btn = document.getElementById('mobileToggle');
+            menu.classList.toggle('open');
+            if (menu.classList.contains('open')) {
+                btn.innerHTML = '&#10005;';
+            } else {
+                btn.innerHTML = '&#9776;';
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            var menu = document.getElementById('mobileMenu');
+            var btn = document.getElementById('mobileToggle');
+            if (menu && menu.classList.contains('open')) {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '&#9776;';
+                }
+            }
         });
 
         // Project Modal Logic
@@ -516,22 +614,24 @@
 
         // --- SCROLL REVEAL ANIMATION FOR PROJECT CARDS ---
         document.addEventListener("DOMContentLoaded", function() {
-            const cards = document.querySelectorAll('.reveal-project');
+            const revealElements = document.querySelectorAll('.reveal, .reveal-project');
+            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry, index) => {
                     if (entry.isIntersecting) {
                         // Add a slight stagger delay based on the card's position
                         setTimeout(() => {
                             entry.target.classList.add('active');
-                        }, index * 100); 
+                        }, index * 50); 
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.15 });
-            
-            cards.forEach(card => {
-                observer.observe(card);
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
             });
+
+            revealElements.forEach(el => observer.observe(el));
         });
     </script>
 </body>
